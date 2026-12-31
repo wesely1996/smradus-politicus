@@ -1,0 +1,6 @@
+{
+  "people": ["citizen","memeadmin","mascot","steward","baker","reporter","taxi","delegate","drummer","cyclist","walker","lawstudent","insider","coder","engineer","veteran","teacher","choir","tractors","cousin","professor","farmer","grandma","biker","actor","vila","unmask","groupchat","factcheck","crowdfunding","livestream","pots","openmic","ruling","generalstrike","lielow","sitin","humanchain","firstaid","legalaid","inat","stewardline","returntosender","nottrue","vest","umbrella","whistle","thermos","book"],
+  "monsters": ["bouncer","botfarm","phonecall","gasdeal","memorandum","turnkey","partnership","scandal","promise","dodge","nocomment","phantom","voter","pensioner","clerk","director","count","stuffing","blooddrive","pup","switcher","moderate","furcoat","whip","howl","crossfloor","paparazzo","screamer","host","pundits","anchor","broadcast","bused","masked","shove","piglet","tender","concrete","consultant","urgent","honorary","adviser","nightschool","ribbon","scales","slimy","gaseous","clawed","tailswipe"],
+  "alias": {"presspass":"reporter","bicycle":"cyclist","tractor":"tractors","session":"broadcast","annex":"tender","breaking":"scandal","eater":"bused"},
+  "faces": {"vampir":"count","vukodlak":"whip","drekavac":"anchor","psoglav":"masked"}
+}
