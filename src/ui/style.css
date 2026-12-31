@@ -114,11 +114,11 @@ h1{font-size:104px;line-height:.86;color:var(--paper);text-shadow:5px 6px 0 var(
 .legend span{display:flex;gap:5px;align-items:center}.legend i{width:24px;height:24px}
 
 /* solemn scenes: no texture, no motion, no colour */
-.vigil{position:absolute;inset:0;padding:60px 230px 0;background:#0d0d0d;color:#d9d9d6;text-align:center}
-.vigil h2{font:400 34px var(--type);margin:22px 0 26px}.vigil p{font:400 25px/1.45 var(--type);margin-bottom:18px;opacity:0;transition:opacity 1.6s}
+.vigil{position:absolute;inset:0;padding:26px 190px 0;background:#0d0d0d;color:#d9d9d6;text-align:center}
+.vigil h2{font:400 34px var(--type);margin:16px 0 20px}.vigil p{font:400 24px/1.4 var(--type);margin-bottom:18px;opacity:0;transition:opacity 1.6s}
 .vigil .on{opacity:1!important}.vigil .now{color:#fff;margin-top:30px}.vigil .foot{opacity:0;transition:opacity 1.6s}
 .btn.quiet{background:none;color:#d9d9d6;border:2px solid #777;box-shadow:none}.btn.quiet:hover:not(:disabled){background:#222}
-.candle{width:16px;height:46px;margin:auto;background:#cfcabb;position:relative;margin-top:26px}.candle i{position:absolute;left:1px;top:-27px;width:14px;height:24px;background:#f0d79a;border-radius:50% 50% 50% 50%/70% 70% 30% 30%}
+.candle{width:16px;height:46px;margin:26px auto 0;background:#cfcabb;position:relative}.candle i{position:absolute;left:1px;top:-27px;width:14px;height:24px;background:#f0d79a;border-radius:50% 50% 50% 50%/70% 70% 30% 30%}
 
 /* overlays */
 .veil{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:#100f0dcc}
@@ -184,4 +184,4 @@ h1{font-size:104px;line-height:.86;color:var(--paper);text-shadow:5px 6px 0 var(
 .reveal{position:absolute;left:290px;right:290px;top:10px;z-index:80;padding:8px 18px;border:4px solid var(--sick);text-align:center;font-weight:600}
 .calm *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.chart>.coffee{left:26px;right:auto;top:520px;width:270px;color:#4a3a26;font-size:24px}
+.chart>.coffee{left:26px;right:auto;top:530px;width:215px;color:#4a3a26;font-size:24px}

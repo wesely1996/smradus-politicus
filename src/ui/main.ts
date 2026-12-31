@@ -2,7 +2,7 @@ import './style.css';
 import { CARDS } from '../content/cards';
 import { enemy, RACES } from '../content/enemies';
 import { event, type Outcome } from '../content/events';
-import { OUTLINE } from '../content/outline';
+import { KOSOVO, OUTLINE } from '../content/outline';
 import { cardName, L, t, type UiKey } from '../i18n';
 import * as R from '../run';
 import { face, ICON, SCENE, sketch } from './art';
@@ -104,7 +104,8 @@ const sorted = (d: string[]) => [...d.keys()].sort((a, b) => CARDS[d[a]].cost - 
 // ---------------------------------------------------------------- the map
 
 function mapHtml(r: R.Run): string {
-  const geo = (x: number, y: number): [number, number] => (r.act === 0 ? [(x - 18.75) * 197 + 16, (46.32 - y) * 164 + 14] : [x * 8.4 + 20, y * 7 + 30]);
+  const geo = (x: number, y: number): [number, number] => (r.act === 0 ? [(x - 18.75) * 197 + 16, (46.32 - y) * 146 + 14] : [x * 8.4 + 20, y * 7 + 30]);
+  const shape = (ps: [number, number][]) => `M${ps.map(p => geo(p[0], p[1]).map(x => x.toFixed(0)).join(' ')).join('L')}Z`;
   const next = R.reachable(r);
   let lines = '';
   for (const n of r.map) for (const m of n.next) {
@@ -112,8 +113,8 @@ function mapHtml(r: R.Run): string {
     lines += `<path d="M${a} ${b}Q${(a + c) / 2 + (d - b) * 0.08} ${(b + d) / 2 - (c - a) * 0.08} ${c} ${d}" class="${done ? 'done' : r.at === n.id ? 'open' : ''}"/>`;
   }
   const land = r.act === 0
-    ? `<path class="land" d="M${OUTLINE.map(p => geo(p[0], p[1]).map(x => x.toFixed(0)).join(' ')).join('L')}Z"/>
-       <g class="stain"><circle cx="395" cy="608" r="78"/><circle cx="398" cy="606" r="66"/><path d="M330 590Q360 540 430 556T470 620Q440 680 380 672T330 590Z"/></g>`
+    ? `<path class="land" d="${shape(OUTLINE)}"/><path class="land" d="${shape(KOSOVO)}"/>
+       <g class="stain" transform="translate(30 -45)"><circle cx="395" cy="608" r="78"/><circle cx="398" cy="606" r="66"/><path d="M330 590Q360 540 430 556T470 620Q440 680 380 672T330 590Z"/></g>`
     : `<path class="river" d="M-10 90Q160 90 230 60T440 150Q480 175 560 130T900 160"/><path class="river thin" d="M-10 640Q120 560 190 590T330 480Q360 330 440 160"/>
        <text x="120" y="66" class="scribble" transform="rotate(-6 120 66)">Dunav</text><text x="205" y="560" class="scribble" transform="rotate(-38 205 560)">Sava</text>`;
   const nodes = r.map.map(n => {
