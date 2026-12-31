@@ -100,7 +100,7 @@ h1{font-size:104px;line-height:.86;color:var(--paper);text-shadow:5px 6px 0 var(
 .land{fill:#cfc994;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
 .chart>svg path:not(.land):not(.river):not(.stain path){fill:none;stroke:#1b1a1766;stroke-width:4;stroke-dasharray:3 10;stroke-linecap:round}
 .chart>svg path.done{stroke:var(--red)!important;stroke-dasharray:none!important;stroke-width:6!important}.chart>svg path.open{stroke:var(--red)!important;stroke-width:7!important}
-.stain *{fill:#6b4520;fill-opacity:.3;stroke:#5a3717;stroke-opacity:.55;stroke-width:5;stroke-dasharray:none!important}.stain path{fill:#6b4520!important;stroke:none!important}
+.stain *{fill:#5f3a17!important;fill-opacity:.62;stroke:none!important}
 .river{fill:none;stroke:#7fa3b5;stroke-width:46;stroke-linecap:round}.river.thin{stroke-width:32}
 .scribble{font:600 21px var(--hand);fill:#4a3a26}
 .node{position:absolute;width:52px;height:52px;margin:-26px;z-index:1}

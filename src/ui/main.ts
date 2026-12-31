@@ -114,7 +114,10 @@ function mapHtml(r: R.Run): string {
   }
   const land = r.act === 0
     ? `<path class="land" d="${shape(OUTLINE)}"/><path class="land" d="${shape(KOSOVO)}"/>
-       <g class="stain" transform="translate(30 -45)"><circle cx="395" cy="608" r="78"/><circle cx="398" cy="606" r="66"/><path d="M330 590Q360 540 430 556T470 620Q440 680 380 672T330 590Z"/></g>`
+       <filter id="wet" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+       <g class="stain" transform="translate(425 565)" filter="url(#wet)"><path fill-rule="evenodd" d="M-78 0a78 78 0 1 0 156 0a78 78 0 1 0 -156 0ZM-69 -2a70 70 0 1 0 140 0a70 70 0 1 0 -140 0Z"/>
+       <path fill-rule="evenodd" d="M-74 2a75 75 0 1 0 150 0a75 75 0 1 0 -150 0ZM-73 0a74 74 0 1 0 148 0a74 74 0 1 0 -148 0Z"/>
+       <path d="M44 55Q66 48 70 66T58 92Q46 96 45 80T44 55Z"/><circle cx="82" cy="84" r="7"/><circle cx="98" cy="66" r="3.5"/><circle cx="72" cy="104" r="3"/><circle cx="-88" cy="-44" r="5"/><circle cx="-99" cy="-30" r="2.5"/><circle cx="16" cy="22" r="4"/><circle cx="28" cy="12" r="2"/></g>`
     : `<path class="river" d="M-10 90Q160 90 230 60T440 150Q480 175 560 130T900 160"/><path class="river thin" d="M-10 640Q120 560 190 590T330 480Q360 330 440 160"/>
        <text x="120" y="66" class="scribble" transform="rotate(-6 120 66)">Dunav</text><text x="205" y="560" class="scribble" transform="rotate(-38 205 560)">Sava</text>`;
   const nodes = r.map.map(n => {
