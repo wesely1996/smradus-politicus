@@ -5,12 +5,12 @@ const p = (id: string, x: number, y: number): Place => ({ id, x, y });
 
 export const ACTS: Row[][] = [
   [
-    { places: [p('vranje', 21.9, 42.55), p('leskovac', 22.0, 43.02), p('novipazar', 20.51, 43.14)] },
-    { places: [p('nis', 21.86, 43.5), p('krusevac', 21.25, 43.5), p('kraljevo', 20.72, 43.62)] },
+    { places: [p('vranje', 21.88, 42.5), p('leskovac', 22.3, 43.22), p('novipazar', 20.51, 43.14)] },
+    { places: [p('nis', 21.72, 43.6), p('krusevac', 21.2, 43.5), p('kraljevo', 20.6, 43.66)] },
     { solemn: 'may2023', at: p('may2023', 21.36, 43.95) },
-    { places: [p('zajecar', 22.28, 43.9), p('cacak', 20.35, 43.89), p('uzice', 19.75, 43.82)] },
-    { places: [p('negotin', 22.45, 44.25), p('kragujevac', 20.85, 44.05), p('valjevo', 19.75, 44.3)] },
-    { solemn: 'dec2023', at: p('dec2023', 20.8, 44.42) },
+    { places: [p('zajecar', 22.25, 43.78), p('cacak', 20.3, 43.95), p('uzice', 19.75, 43.82)] },
+    { places: [p('negotin', 22.4, 44.52), p('kragujevac', 20.98, 43.98), p('valjevo', 19.75, 44.3)] },
+    { solemn: 'dec2023', at: p('dec2023', 20.88, 44.52) },
     { places: [p('pozarevac', 21.19, 44.62), p('lazarevac', 20.2, 44.36), p('loznica', 19.3, 44.55)] },
     { places: [p('zrenjanin', 20.39, 45.38), p('subotica', 19.67, 46.1), p('sombor', 19.11, 45.77)] },
     { solemn: 'nov2024', at: p('novisad', 19.8, 45.42) },

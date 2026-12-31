@@ -124,7 +124,7 @@ function mapHtml(r: R.Run): string {
   }).join('');
   const types = [...new Set(r.map.map(n => n.type))];
   return `<div class="page mapview"><div class="backdrop world" style="background-image:url(${SCENE.title})"></div>${status(r)}
-    <div class="chart paper world"><svg viewBox="0 0 900 712">${land}${lines}</svg>${nodes}<h2>${t(r.act === 0 ? 'mapSerbia' : 'mapBelgrade')}</h2><p class="hand">${t('mapHint')}</p>${r.act === 0 ? `<p class="hand coffee">${t('coffee')}</p>` : ''}
+    <div class="chart paper"><svg viewBox="0 0 900 712">${land}${lines}</svg>${nodes}<h2>${t(r.act === 0 ? 'mapSerbia' : 'mapBelgrade')}</h2><p class="hand">${t('mapHint')}</p>${r.act === 0 ? `<p class="hand coffee">${t('coffee')}</p>` : ''}
     <div class="legend">${types.map(x => `<span><i>${ICON[x]}</i>${t(`n_${x}` as UiKey)}</span>`).join('')}</div></div></div>`;
 }
 
