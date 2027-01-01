@@ -1,4 +1,4 @@
-/** Rows of places. Act 1 uses real coordinates (lon, lat); act 2 is a hand-placed city plan in 0..100 (x runs east, y runs south) that is drawn turned, with east at the top. */
+/** Rows of places. Act 1 uses real coordinates (lon, lat); act 2 is a hand-placed city plan in 0..100 (x runs east, y runs south). */
 export interface Place { id: string; x: number; y: number }
 export type Row = { places: Place[] } | { solemn: string; at: Place };
 const p = (id: string, x: number, y: number): Place => ({ id, x, y });
@@ -21,12 +21,12 @@ export const ACTS: Row[][] = [
     { places: [p('zemun', 24, 20), p('blokovi', 12, 52), p('ada', 26, 82)] },
     { places: [p('dramska', 31, 36), p('savacentar', 33, 57), p('banovo', 47, 84)] },
     { solemn: 'nov2024b', at: p('nov2024b', 41, 45) },
-    { places: [p('kalemegdan', 48, 24), p('waterfront', 47, 58), p('autokomanda', 62, 80)] },
+    { places: [p('kalemegdan', 48, 24), p('waterfront', 47, 58), p('autokomanda', 58, 84)] },
     { places: [p('dorcol', 60, 20), p('generalstab', 57, 63), p('vozdovac', 75, 84)] },
-    { places: [p('trg', 60, 37), p('slavija', 67, 65), p('vracar', 80, 68)] },
-    { solemn: 'mar2025', at: p('mar2025', 70, 52) },
-    { places: [p('karaburma', 85, 13), p('pravni', 83, 40), p('tasmajdan', 82, 53)] },
-    { places: [p('radio', 74, 28), p('loyalist', 72, 40), p('vlada', 92, 54)] },
+    { places: [p('trg', 60, 37), p('slavija', 65, 70), p('vracar', 80, 70)] },
+    { solemn: 'mar2025', at: p('mar2025', 71, 59) },
+    { places: [p('karaburma', 85, 13), p('pravni', 81, 37), p('tasmajdan', 86, 54)] },
+    { places: [p('radio', 76, 24), p('loyalist', 72, 42), p('vlada', 93, 56)] },
     { places: [p('tower', 97, 25)] },
   ],
 ];
