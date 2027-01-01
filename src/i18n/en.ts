@@ -31,7 +31,7 @@ const ui = {
   bracket: 'The Election', quarter: 'The vote itself', semi: 'The TV debate', final: 'Election night', cheats: 'Irregularities reported', block: 'Send {n} monitors', blocked: 'Prevented',
   bench: 'Benched', benchHelp: 'Tap a card to bench it or bring it back. At least 10 must play.', toMatch: 'Step up',
   cheat_phantoms: 'Phantom voters: the enemy starts with two Phantoms', cheat_blackout: 'Media blackout: +1 Media Monopoly', cheat_buses: 'Buses from out of town: +5 Grip', cheat_queues: 'Deliberate queues: you start with 2 fewer cards',
-  mapSerbia: 'Serbia', mapBelgrade: 'Belgrade', mapHint: 'Choose where to go next', coffee: 'The coffee spilled here. The author declines to comment on borders.',
+  mapSerbia: 'Serbia', mapBelgrade: 'Belgrade', mapHint: 'Choose where to go next. Scroll to see what lies ahead.', coffee: 'The coffee spilled here. The author declines to comment on borders.',
   n_battle: 'Showdown', n_elite: 'Dangerous specimen', n_event: 'Encounter', n_temptation: 'An offer', n_shop: 'Copy shop', n_plenum: 'Plenum', n_solemn: 'Remember', n_boss: 'Boss',
   home: 'An offer from home', abroad: 'An offer from abroad',
   g_trust: '{n} Trust', g_maxTrust: '{n} maximum Trust', g_donations: '{n} Donations', g_supporters: '{n} Supporters', g_corruption: '{n} Corruption',

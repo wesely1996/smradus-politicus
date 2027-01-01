@@ -104,7 +104,9 @@ const sorted = (d: string[]) => [...d.keys()].sort((a, b) => CARDS[d[a]].cost - 
 // ---------------------------------------------------------------- the map
 
 function mapHtml(r: R.Run): string {
-  const geo = (x: number, y: number): [number, number] => (r.act === 0 ? [(x - 18.75) * 197 + 16, (46.32 - y) * 146 + 14] : [x * 8.4 + 20, y * 7 + 30]);
+  // Both acts are climbed from the bottom of a tall sheet. Serbia is in true proportion; Belgrade is turned so that east is up.
+  const geo = (x: number, y: number): [number, number] => (r.act === 0 ? [(x - 18.72) * 222 + 14, (46.32 - y) * 300 + 20] : [y * 9.6 + 20, (100 - x) * 14 + 50]);
+  const g = (x: number, y: number) => geo(x, y).map(Math.round).join(' '), tall = r.act === 0 ? 1400 : 1420;
   const shape = (ps: [number, number][]) => `M${ps.map(p => geo(p[0], p[1]).map(x => x.toFixed(0)).join(' ')).join('L')}Z`;
   const next = R.reachable(r);
   let lines = '';
@@ -115,11 +117,12 @@ function mapHtml(r: R.Run): string {
   const land = r.act === 0
     ? `<path class="land" d="${shape(OUTLINE)}"/><path class="land" d="${shape(KOSOVO)}"/>
        <filter id="wet" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
-       <g class="stain" transform="translate(425 565)" filter="url(#wet)"><path fill-rule="evenodd" d="M-78 0a78 78 0 1 0 156 0a78 78 0 1 0 -156 0ZM-69 -2a70 70 0 1 0 140 0a70 70 0 1 0 -140 0Z"/>
+       <g class="stain" transform="translate(${g(20.95, 42.5)}) scale(1.55)" filter="url(#wet)"><path fill-rule="evenodd" d="M-78 0a78 78 0 1 0 156 0a78 78 0 1 0 -156 0ZM-69 -2a70 70 0 1 0 140 0a70 70 0 1 0 -140 0Z"/>
        <path fill-rule="evenodd" d="M-74 2a75 75 0 1 0 150 0a75 75 0 1 0 -150 0ZM-73 0a74 74 0 1 0 148 0a74 74 0 1 0 -148 0Z"/>
        <path d="M44 55Q66 48 70 66T58 92Q46 96 45 80T44 55Z"/><circle cx="82" cy="84" r="7"/><circle cx="98" cy="66" r="3.5"/><circle cx="72" cy="104" r="3"/><circle cx="-88" cy="-44" r="5"/><circle cx="-99" cy="-30" r="2.5"/><circle cx="16" cy="22" r="4"/><circle cx="28" cy="12" r="2"/></g>`
-    : `<path class="river" d="M-10 90Q160 90 230 60T440 150Q480 175 560 130T900 160"/><path class="river thin" d="M-10 640Q120 560 190 590T330 480Q360 330 440 160"/>
-       <text x="120" y="66" class="scribble" transform="rotate(-6 120 66)">Dunav</text><text x="205" y="560" class="scribble" transform="rotate(-38 205 560)">Sava</text>`;
+    : `<path class="river" d="M${g(-6, 9)}Q${g(17, 9)} ${g(25, 4)}T${g(50, 17)}Q${g(55, 21)} ${g(64, 14)}T${g(106, 12)}"/><path class="river thin" d="M${g(-6, 87)}Q${g(12, 76)} ${g(20, 80)}T${g(37, 64)}Q${g(40, 43)} ${g(50, 18)}"/>
+       <text class="scribble" transform="translate(${g(12, 7)}) rotate(-86)">Dunav</text><text class="scribble" transform="translate(${g(5, 82)}) rotate(-100)">Sava</text>
+       <g class="compass" transform="translate(945 1340)"><path d="M-44 0L0 -12V12Z"/><path d="M0 0H30"/><text x="-76" y="10">N</text></g>`;
   const nodes = r.map.map(n => {
     const [x, y] = geo(n.x, n.y), can = next.includes(n.id), been = r.path.includes(n.id);
     return `<button class="node ${n.type} ${can ? 'can' : ''} ${been ? 'been' : ''} ${n.id === r.at ? 'here' : ''}" style="left:${x}px;top:${y}px" data-a="node:${n.id}" ${can ? '' : 'disabled'} title="${t(`n_${n.type}` as UiKey)}">
@@ -127,7 +130,8 @@ function mapHtml(r: R.Run): string {
   }).join('');
   const types = [...new Set(r.map.map(n => n.type))];
   return `<div class="page mapview"><div class="backdrop world" style="background-image:url(${SCENE.title})"></div>${status(r)}
-    <div class="chart paper"><svg viewBox="0 0 900 712">${land}${lines}</svg>${nodes}<h2>${t(r.act === 0 ? 'mapSerbia' : 'mapBelgrade')}</h2><p class="hand">${t('mapHint')}</p>${r.act === 0 ? `<p class="hand coffee">${t('coffee')}</p>` : ''}
+    <div class="chart paper"><header><h2>${t(r.act === 0 ? 'mapSerbia' : 'mapBelgrade')}</h2><p class="hand">${t('mapHint')}</p></header>
+    <div class="scroller" data-at="${r.act}/${r.at}"><div class="land-wrap" style="height:${tall}px"><svg viewBox="0 0 1000 ${tall}">${land}${lines}</svg>${nodes}${r.act === 0 ? `<p class="hand coffee">${t('coffee')}</p>` : ''}</div></div>
     <div class="legend">${types.map(x => `<span><i>${ICON[x]}</i>${t(`n_${x}` as UiKey)}</span>`).join('')}</div></div></div>`;
 }
 
@@ -185,6 +189,7 @@ function screenHtml(r: R.Run): string {
 
 function draw() {
   const r = app.run;
+  const old = stage.querySelector<HTMLElement>('.scroller'), mapAt = old?.dataset.at, mapTop = old?.scrollTop ?? 0;
   const scroll = stage.querySelector('.sheet')?.scrollTop ?? 0, before = stage.dataset.view;
   const view = title ?? r?.screen.s ?? 'home';
   stage.style.setProperty('--b', String(r && !title ? R.brightness(r) : 0.5));
@@ -193,6 +198,12 @@ function draw() {
   stage.dataset.view = view;
   const sh = stage.querySelector('.sheet');
   if (sh && before === view) sh.scrollTop = scroll;
+  const map = stage.querySelector<HTMLElement>('.scroller');
+  if (map) {
+    // A fresh position starts with the choices in the lower part of the view, so what lies ahead shows above them.
+    const ys = [...map.querySelectorAll<HTMLElement>('.node.can')].map(n => n.offsetTop);
+    map.scrollTop = map.dataset.at === mapAt ? mapTop : (Math.min(...ys) + Math.max(...ys)) / 2 - map.clientHeight * 0.6;
+  }
 }
 
 // ---------------------------------------------------------------- input
@@ -226,7 +237,33 @@ const ACTIONS: Record<string, (arg: string) => void> = {
   finish: () => { app.run = null; app.save(); title = 'home'; draw(); },
 };
 
+/** Drag to scroll. Done by hand because browsers disagree about touch scrolling when the stage is turned on its side. */
+let drag: { el: HTMLElement; from: number; top: number; moved: boolean; last: number; speed: number; when: number } | null = null, swallow = false, glide = 0;
+const along = (ev: PointerEvent) => (turned ? -ev.clientX : ev.clientY) / zoom;
+stage.addEventListener('pointerdown', ev => {
+  cancelAnimationFrame(glide); swallow = false;
+  const el = (ev.target as Element).closest<HTMLElement>('.scroller,.sheet,.deckview,.help,.wide');
+  if (el && ev.isPrimary && ev.button === 0) drag = { el, from: along(ev), top: el.scrollTop, moved: false, last: along(ev), speed: 0, when: ev.timeStamp };
+});
+addEventListener('pointermove', ev => {
+  if (!drag || !ev.isPrimary) return;
+  const y = along(ev);
+  if (!drag.moved && Math.abs(y - drag.from) < 9) return;
+  drag.moved = true;
+  drag.el.scrollTop = drag.top - (y - drag.from);
+  drag.speed = (drag.last - y) / Math.max(1, ev.timeStamp - drag.when); drag.last = y; drag.when = ev.timeStamp;
+});
+const drop = (ev: PointerEvent) => {
+  if (!drag || !ev.isPrimary) return;
+  const { el, moved, when } = drag; let v = ev.timeStamp - when < 60 ? Math.max(-22, Math.min(22, drag.speed * 16)) : 0;
+  drag = null; swallow = moved;
+  const step = () => { el.scrollTop += v; v *= 0.94; if (Math.abs(v) > 0.6 && el.isConnected) glide = requestAnimationFrame(step); };
+  if (moved && !matchMedia('(prefers-reduced-motion: reduce)').matches) step();
+};
+addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+
 stage.addEventListener('click', ev => {
+  if (swallow) { swallow = false; return; } // that was the end of a drag, not a tap
   const el = (ev.target as Element).closest<HTMLElement>('[data-a]');
   if (!el || (el as HTMLButtonElement).disabled) return;
   const [name, arg = ''] = el.dataset.a!.split(':');
@@ -241,9 +278,11 @@ addEventListener('keydown', ev => {
 });
 
 /** The game is drawn on a 1280x720 stage and scaled to fit; upright phones get it turned sideways. */
+let turned = false, zoom = 1;
 function resize() {
   const w = innerWidth, h = innerHeight, turn = h > w && w < 620;
   const k = turn ? Math.min(h / 1280, w / 720) : Math.min(w / 1280, h / 720);
+  turned = turn; zoom = k;
   fit.style.transform = `translate(-50%,-50%) ${turn ? 'rotate(90deg) ' : ''}scale(${k})`;
 }
 addEventListener('resize', resize);
